@@ -1,0 +1,15 @@
+This repository runs locally using Windows Containers. This repositories maintainers intend to keep this repository running against the latest Windows Container versions as possible to reduce image size and increase performance.
+
+If your host OS doesn't match the Windows Container image versions specified in the `.env.template` file included in the root of the repository, you may need to downgrade the image tags in that file to run the repository locally.
+
+The key images references you will need to check are
+
+- TOOLS_IMAGE=scr.sitecore.com/tools/sitecore-docker-tools-assets:10.2.0-1809
+- TRAEFIK_IMAGE=traefik:v2.5.3-windowsservercore-1809
+- SOLUTION_BUILD_IMAGE=mcr.microsoft.com/dotnet/framework/sdk:4.8-windowsservercore-ltsc2019
+- SOLUTION_BASE_IMAGE=mcr.microsoft.com/windows/nanoserver:1809
+- NETCORE_BUILD_IMAGE=mcr.microsoft.com/dotnet/sdk:6.0-nanoserver-ltsc2022
+- NETCORE_RELEASE_IMAGE= mcr.microsoft.com/dotnet/aspnet:6.0-nanoserver-ltsc2022
+- NODEJS_PARENT_IMAGE=mcr.microsoft.com/windows/nanoserver:1809
+
+Generally speaking, Windows Containers are backwards compatible but are rarely forwards compatible. If you get errors mentioning `mismatching OS version` then you should check the OS version of your Host and ensure it isn't an older version than any of the images above. If it is then you should change the records above to a lower base OS version.
